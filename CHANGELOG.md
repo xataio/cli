@@ -1,5 +1,16 @@
 # xata-cli
 
+## 1.18.8
+
+### Patch Changes
+
+- Updated dependencies [[`1c684dc`](https://github.com/xataio/frontend/commit/1c684dc1d6c846d261324cf407604387e2ccfc08)]:
+  - @xata.io/api@0.1.34
+  - @xata.io/sql@0.2.30
+  - @xata.io/utils@0.9.11
+  - @xata.io/ai@0.3.0
+  - @xata.io/config@0.0.35
+
 ## 1.18.7
 
 ### Patch Changes
