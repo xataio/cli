@@ -1,5 +1,18 @@
 # xata-cli
 
+## 1.18.10
+
+### Patch Changes
+
+- [#3498](https://github.com/xataio/frontend/pull/3498) [`076cd59`](https://github.com/xataio/frontend/commit/076cd59ca2e117c2e012a1e45a10d13f08aed187) Thanks [@xata-bot](https://github.com/xata-bot)! - bump pgstream to v1.7.0
+- Updated dependencies [[`b9c3503`](https://github.com/xataio/frontend/commit/b9c35038c8856dab66d9768fc92d3664f0e9c8cd), [`7590dd4`](https://github.com/xataio/frontend/commit/7590dd4aecdde90a8911a565312a919d4510c86e)]:
+  - @xata.io/api@0.1.36
+  - @xata.io/pgstream@0.2.6
+  - @xata.io/sql@0.2.32
+  - @xata.io/utils@0.9.13
+  - @xata.io/ai@0.3.0
+  - @xata.io/config@0.0.37
+
 ## 1.18.9
 
 ### Patch Changes
