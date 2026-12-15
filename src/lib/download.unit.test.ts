@@ -9,7 +9,8 @@ import { downloadToFile } from './download';
 const script = '#!/bin/sh\necho downloaded\n';
 const server = Bun.serve({
   port: 0,
-  fetch: () => new Response(script)
+  fetch: (request) =>
+    new URL(request.url).pathname === '/missing' ? new Response('', { status: 404 }) : new Response(script)
 });
 const dir = mkdtempSync(join(tmpdir(), 'xata-download-'));
 const output = new Writable({ write: (_chunk, _encoding, next) => next() });
@@ -54,5 +55,13 @@ describe('downloadToFile', () => {
     } finally {
       restore();
     }
+  });
+
+  test('names the URL and status when the download fails', async () => {
+    const url = `http://localhost:${server.port}/missing`;
+
+    await expect(downloadToFile(url, join(dir, 'binary'), { label: 'test', output })).rejects.toThrow(
+      `Failed to download ${url}: 404 Not Found`
+    );
   });
 });

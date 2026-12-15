@@ -82,7 +82,7 @@ export async function downloadToBuffer(url: string, options: DownloadOptions): P
 
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`Failed to download: ${response.statusText}`);
+    throw new Error(`Failed to download ${url}: ${response.status} ${response.statusText}`.trim());
   }
 
   return readStreamWithProgress(response, label, output);
@@ -93,7 +93,7 @@ export async function downloadToFile(url: string, filePath: string, options: Dow
 
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`Failed to download: ${response.statusText}`);
+    throw new Error(`Failed to download ${url}: ${response.status} ${response.statusText}`.trim());
   }
 
   const buffer = await readStreamWithProgress(response, label, output);

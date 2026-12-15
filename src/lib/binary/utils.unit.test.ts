@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test';
 import { createServer, type Server } from 'node:net';
 import type { LocalContext } from '~/context';
-import { checkBranchIsReachable, isPortReachable } from './utils';
+import { checkBranchIsReachable, getBinaryDownloadUrl, isPortReachable } from './utils';
 
 const servers: Server[] = [];
 
@@ -186,5 +186,26 @@ describe('checkBranchIsReachable', () => {
 
     expect(credentialCalls()).toBe(0);
     expect(exitCodes).toEqual([]);
+  });
+});
+
+describe('getBinaryDownloadUrl', () => {
+  // The URL used to come from api.github.com, which allows 60 unauthenticated requests an hour
+  // per IP, so CI runners behind a shared NAT failed with "rate limit exceeded".
+  test.each([
+    ['pgroll', 'linux', 'x64', 'https://github.com/xataio/pgroll/releases/download/v0.16.3/pgroll.linux.amd64'],
+    ['pgroll', 'linux', 'arm64', 'https://github.com/xataio/pgroll/releases/download/v0.16.3/pgroll.linux.arm64'],
+    ['pgroll', 'darwin', 'x64', 'https://github.com/xataio/pgroll/releases/download/v0.16.3/pgroll.macos.amd64'],
+    ['pgroll', 'darwin', 'arm64', 'https://github.com/xataio/pgroll/releases/download/v0.16.3/pgroll.macos.arm64'],
+    ['pgroll', 'win32', 'x64', 'https://github.com/xataio/pgroll/releases/download/v0.16.3/pgroll.win.amd64.exe'],
+    ['pgstream', 'linux', 'x64', 'https://github.com/xataio/pgstream/releases/download/v0.16.3/pgstream.linux.amd64']
+  ] as const)('builds the release asset URL for %s on %s %s', (binaryName, osPlatform, osArch, url) => {
+    expect(getBinaryDownloadUrl(binaryName, '0.16.3', osPlatform, osArch)).toBe(url);
+  });
+
+  test('rejects a platform with no release asset', () => {
+    expect(() => getBinaryDownloadUrl('pgroll', '0.16.3', 'freebsd', 'x64')).toThrow(
+      'Unsupported platform: freebsd x64'
+    );
   });
 });

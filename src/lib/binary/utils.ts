@@ -14,44 +14,40 @@ import { fetchBranchCredentials } from '@xata.io/sql';
 const CONFIG_DIR = getConfigDir();
 const BIN_DIR = join(CONFIG_DIR, 'bin');
 
+export type HelperBinaryName = 'pgstream' | 'pgroll';
+
+function getAssetName(binaryName: HelperBinaryName, osPlatform: NodeJS.Platform, osArch: string): string {
+  return match(osPlatform)
+    .with('linux', () => (osArch === 'x64' ? `${binaryName}.linux.amd64` : `${binaryName}.linux.arm64`))
+    .with('darwin', () => (osArch === 'x64' ? `${binaryName}.macos.amd64` : `${binaryName}.macos.arm64`))
+    .with('win32', () => `${binaryName}.win.amd64.exe`)
+    .otherwise(() => {
+      throw new Error(`Unsupported platform: ${osPlatform} ${osArch}`);
+    });
+}
+
+/**
+ * Built rather than looked up through api.github.com, whose limit of 60 unauthenticated
+ * requests an hour per IP is soon spent by CI runners behind a shared NAT.
+ */
+export function getBinaryDownloadUrl(
+  binaryName: HelperBinaryName,
+  tag: string,
+  osPlatform: NodeJS.Platform,
+  osArch: string
+): string {
+  return `https://github.com/xataio/${binaryName}/releases/download/v${tag}/${getAssetName(binaryName, osPlatform, osArch)}`;
+}
+
 export async function downloadBinary(
   tag: string,
-  binaryName: string,
-  releasesListUrl: string,
+  binaryName: HelperBinaryName,
   binaryPath: string,
   output: NodeJS.WritableStream
 ): Promise<void> {
-  const vTag = `v${tag}`;
   const osPlatform = os.platform();
-  const osArch = os.arch();
+  const downloadUrl = getBinaryDownloadUrl(binaryName, tag, osPlatform, os.arch());
 
-  let assetName = '';
-  if (osPlatform === 'linux') {
-    assetName = osArch === 'x64' ? `${binaryName}.linux.amd64` : `${binaryName}.linux.arm64`;
-  } else if (osPlatform === 'darwin') {
-    assetName = osArch === 'x64' ? `${binaryName}.macos.amd64` : `${binaryName}.macos.arm64`;
-  } else if (osPlatform === 'win32') {
-    assetName = `${binaryName}.win.amd64.exe`;
-  } else {
-    throw new Error(`Unsupported platform: ${osPlatform} ${osArch}`);
-  }
-
-  if (!assetName) {
-    throw new Error('Could not determine the appropriate binary to download.');
-  }
-
-  const releaseData = await fetchReleaseData(releasesListUrl);
-  const release = releaseData.find((release: any) => release.tag_name === vTag);
-  if (!release) {
-    throw new Error(`Release ${vTag} not found.`);
-  }
-  const downloadUrl = release.assets.find((asset: any) => asset.name === assetName)?.browser_download_url;
-
-  if (!downloadUrl) {
-    throw new Error(`Binary for ${osPlatform} ${osArch} not found in the latest release.`);
-  }
-
-  // Create directories if necessary
   if (!existsSync(BIN_DIR)) {
     mkdirSync(BIN_DIR, { recursive: true });
   }
@@ -68,15 +64,7 @@ export async function downloadBinary(
   chmodSync(binaryPath, 0o755);
 }
 
-async function fetchReleaseData(url: string): Promise<any> {
-  const response = await fetch(url, { headers: { 'User-Agent': 'pgstream-helper' } });
-  if (!response.ok) {
-    throw new Error(`Failed to fetch release data: ${response.statusText}`);
-  }
-  return response.json();
-}
-
-export async function getCurrentVersion(binaryName: 'pgstream' | 'pgroll'): Promise<string | null> {
+export async function getCurrentVersion(binaryName: HelperBinaryName): Promise<string | null> {
   try {
     const binaryPath = join(BIN_DIR, binaryName);
     const proc = Bun.spawnSync([binaryPath, '--version']);
@@ -90,13 +78,9 @@ export async function getCurrentVersion(binaryName: 'pgstream' | 'pgroll'): Prom
 
 export async function getBinary(
   context: LocalContext,
-  binaryName: 'pgstream' | 'pgroll',
+  binaryName: HelperBinaryName,
   pinnedBinaryVersion: string
 ): Promise<string> {
-  const releasesListUrl = match(binaryName)
-    .with('pgstream', () => 'https://api.github.com/repos/xataio/pgstream/releases')
-    .with('pgroll', () => 'https://api.github.com/repos/xataio/pgroll/releases')
-    .exhaustive();
   const binaryPath = join(BIN_DIR, binaryName);
 
   const currentVersion = await getCurrentVersion(binaryName);
@@ -127,7 +111,7 @@ export async function getBinary(
         `Expected ${binaryName} version development. Please copy the correct binary version to the ${BIN_DIR} directory`
       );
     } else {
-      await downloadBinary(expectedVersion, binaryName, releasesListUrl, binaryPath, context.process.stderr);
+      await downloadBinary(expectedVersion, binaryName, binaryPath, context.process.stderr);
     }
     if (context.debug) {
       context.process.stdout.write(`Successfully downloaded pgstream version ${expectedVersion}`);
