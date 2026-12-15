@@ -1,5 +1,11 @@
 # xata-cli
 
+## 1.18.11
+
+### Patch Changes
+
+- [#3507](https://github.com/xataio/frontend/pull/3507) [`d5ce31d`](https://github.com/xataio/frontend/commit/d5ce31d406dd7f1383cf602573849023d99ff954) Thanks [@divyenduz](https://github.com/divyenduz)! - Download pgroll and pgstream from their release asset URLs instead of looking them up through the GitHub API, which failed with "rate limit exceeded" on shared IPs such as CI runners behind NAT
+
 ## 1.18.10
 
 ### Patch Changes
