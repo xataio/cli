@@ -5,8 +5,7 @@ const MIN_RETENTION_DAYS = 2;
 const MAX_RETENTION_DAYS = 35;
 
 export type Schedule =
-  | { cadence: 'daily'; time: string }
-  | { cadence: 'weekly'; dayOfWeek: string; time: string | undefined };
+  { cadence: 'daily'; time: string } | { cadence: 'weekly'; dayOfWeek: string; time: string | undefined };
 
 export type ConfigureFlags = {
   retention?: string;

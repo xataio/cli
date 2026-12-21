@@ -140,10 +140,7 @@ export type PgStatStatementsStatus = {
 };
 
 export type PgStatStatementsReadiness =
-  | { state: 'ready' }
-  | { state: 'unavailable' }
-  | { state: 'disabled' }
-  | { state: 'error'; message: string };
+  { state: 'ready' } | { state: 'unavailable' } | { state: 'disabled' } | { state: 'error'; message: string };
 
 export function resolvePgStatStatementsReadiness(
   status: PgStatStatementsStatus | undefined

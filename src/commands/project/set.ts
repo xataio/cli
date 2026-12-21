@@ -13,11 +13,7 @@ type Flags = {
 };
 
 type Field =
-  | 'name'
-  | 'scale-to-zero-base'
-  | 'scale-to-zero-child'
-  | 'inactivity-period-base'
-  | 'inactivity-period-child';
+  'name' | 'scale-to-zero-base' | 'scale-to-zero-child' | 'inactivity-period-base' | 'inactivity-period-child';
 type FieldArg = Field | '.catalog';
 
 export async function implementation(this: LocalContext, flags: Flags, fieldArg?: string, value?: string) {

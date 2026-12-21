@@ -17,8 +17,7 @@ export type ConsoleScopeBase = {
 };
 
 export type ConsoleScope =
-  | ({ kind: 'project' } & ConsoleScopeBase)
-  | ({ kind: 'branch'; branchId: string } & ConsoleScopeBase);
+  ({ kind: 'project' } & ConsoleScopeBase) | ({ kind: 'branch'; branchId: string } & ConsoleScopeBase);
 
 export type ConsoleData = {
   organizations: Types.Organization[];
