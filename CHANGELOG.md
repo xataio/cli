@@ -1,5 +1,20 @@
 # xata-cli
 
+## 1.18.13
+
+### Patch Changes
+
+- [#3513](https://github.com/xataio/frontend/pull/3513) [`6b1d857`](https://github.com/xataio/frontend/commit/6b1d8577aa2a0b664212a65baa0e57e16b95c28c) Thanks [@SferaDev](https://github.com/SferaDev)! - Fix flaky `branch url` integration tests by waiting for the shared test branch to be ready before each one
+- Updated dependencies [[`5097202`](https://github.com/xataio/frontend/commit/50972024fa4931ba5a60a4968a440cfa0ac8a09c)]:
+  - @xata.io/ai@0.3.1
+  - @xata.io/config@0.0.39
+  - @xata.io/lang@0.0.8
+  - @xata.io/pgroll@0.9.3
+  - @xata.io/pgstream@0.2.7
+  - @xata.io/sql@0.2.34
+  - @xata.io/utils@0.9.15
+  - @xata.io/api@0.1.38
+
 ## 1.18.12
 
 ### Patch Changes
