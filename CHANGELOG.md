@@ -1,5 +1,17 @@
 # xata-cli
 
+## 1.18.12
+
+### Patch Changes
+
+- [#3510](https://github.com/xataio/frontend/pull/3510) [`c049bbb`](https://github.com/xataio/frontend/commit/c049bbb79115e0a36fcedaeb21eb47eba29e7866) Thanks [@xata-bot](https://github.com/xata-bot)! - Update dependencies, including strip-ansi 8 and the AWS S3 client
+- Updated dependencies [[`c049bbb`](https://github.com/xataio/frontend/commit/c049bbb79115e0a36fcedaeb21eb47eba29e7866)]:
+  - @xata.io/api@0.1.37
+  - @xata.io/sql@0.2.33
+  - @xata.io/utils@0.9.14
+  - @xata.io/ai@0.3.0
+  - @xata.io/config@0.0.38
+
 ## 1.18.11
 
 ### Patch Changes
