@@ -18,32 +18,32 @@ importers:
         specifier: 2.0.1
         version: 2.0.1
       '@xata.io/ai':
-        specifier: 0.3.0
-        version: 0.3.0
+        specifier: 0.3.1
+        version: 0.3.1
       '@xata.io/api':
-        specifier: 0.1.37
-        version: 0.1.37
+        specifier: 0.1.38
+        version: 0.1.38
       '@xata.io/config':
-        specifier: 0.0.38
-        version: 0.0.38
+        specifier: 0.0.39
+        version: 0.0.39
       '@xata.io/lang':
-        specifier: 0.0.7
-        version: 0.0.7
+        specifier: 0.0.8
+        version: 0.0.8
       '@xata.io/pgroll':
-        specifier: 0.9.2
-        version: 0.9.2
+        specifier: 0.9.3
+        version: 0.9.3
       '@xata.io/pgstream':
-        specifier: 0.2.6
-        version: 0.2.6
+        specifier: 0.2.7
+        version: 0.2.7
       '@xata.io/sql':
-        specifier: 0.2.33
-        version: 0.2.33
+        specifier: 0.2.34
+        version: 0.2.34
       '@xata.io/tsconfig':
         specifier: 0.0.2
         version: 0.0.2
       '@xata.io/utils':
-        specifier: 0.9.14
-        version: 0.9.14
+        specifier: 0.9.15
+        version: 0.9.15
       chalk:
         specifier: 6.0.1
         version: 6.0.1
@@ -124,25 +124,25 @@ importers:
         specifier: 1.0.3
         version: 1.0.3
       '@xata.io/test-utils':
-        specifier: 0.0.46
-        version: 0.0.46
+        specifier: 0.0.47
+        version: 0.0.47
 
 packages:
 
-  '@ai-sdk/gateway@4.0.100':
-    resolution: {integrity: sha512-diJXVW2D1/NUW2JSg99b8yTpN8eW9AK5ntXSW4B7NrsW5STqwcGJAAOFlfOrQBzYHJlWReyy11WefWetdx4Qsw==}
+  '@ai-sdk/gateway@4.0.177':
+    resolution: {integrity: sha512-YAaawxERJ0VmMbvO7uXuRDSK7Eqq2KHprJ4TpHCjOvJmUeO32LbhLGz+751zb/CAbg+ZPic0JFiO1rFXg9kWQw==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider-utils@5.0.51':
-    resolution: {integrity: sha512-z0IsEsDx+dxlZqyCtDjMbBj16NGmxFVTgQcP3+n3EFm9ttNU6wjOgL/kgvaPwtmZM6F7JbtRuLyzr6WOfo5DMw==}
+  '@ai-sdk/provider-utils@5.0.97':
+    resolution: {integrity: sha512-SUBX9+v7SZf1M10u0SwppsEMxe9AMlD4pMlWwDrIjO8IMSuZ5z2ka+oEIXPBL4kVkJdjmIofWBcqOaloptkqIQ==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/provider@4.0.19':
-    resolution: {integrity: sha512-ryVZSSfmpEsr4bM8rbt9cSBWal+KGYRrm57C+k/hiPQHMiMahaqg2bPF0MpxSUWY8mGpt7s/ajM6PAqNTMKqPQ==}
+  '@ai-sdk/provider@4.0.43':
+    resolution: {integrity: sha512-DjOYOdZ3dzi5aexmgNpea2TXVOCFqgnfpMmOovSzo8QOXwVLHI4PiG6Xm6YPL283bcPzJ/lfv1QTtdD0HnzTmg==}
     engines: {node: '>=22'}
 
   '@alcalzone/ansi-tokenize@0.3.2':
@@ -288,52 +288,59 @@ packages:
   '@types/treeify@1.0.3':
     resolution: {integrity: sha512-hx0o7zWEUU4R2Amn+pjCBQQt23Khy/Dk56gQU5xi5jtPL1h83ACJCeFaB2M/+WO1AntvWrSoVnnCAfI1AQH4Cg==}
 
+  '@vercel/cli-config@0.6.1':
+    resolution: {integrity: sha512-2hW9CjHi0Ry+94F6BKIqVJg3s5X9Pe80AOHns3lNHaM3R/GLh5xVsOi0sY2uo97Vd6F50OmKaYKYt12BdMF5Ww==}
+
+  '@vercel/cli-exec@2.0.2':
+    resolution: {integrity: sha512-aHF6cO0yruJlX3qAQ3PvPMmOE089gIeWCMFmfqSXOpFPtBaHkh8Tdf2+k7dFDW8qzjWNpG9i7vFNrsYO2m8ywA==}
+    engines: {node: '>= 22'}
+
   '@vercel/detect-agent@2.0.1':
     resolution: {integrity: sha512-K3f5SYI7fvTN0iRhf6z63MWzDewL8k5/dogTdGNNPw0oSrthr1KYYWLAplUOaGJMYQOTRRyVIRXGMltpuUCPFg==}
     engines: {node: '>= 22'}
 
-  '@vercel/oidc@3.2.0':
-    resolution: {integrity: sha512-UycprH3T6n3jH0k44NHMa7pnFHGu/N05MjojYr+Mc6I7obkoLIJujSWwin1pCvdy/eOxrI/l3uDLQsmcrOb4ug==}
-    engines: {node: '>= 20'}
+  '@vercel/oidc@6.0.4':
+    resolution: {integrity: sha512-hB5/ECra9GkJ4hVlw4aAglLe5B6HTMBcRAJqGUmWD3SoEuSksrKwjajAmnWguNPxMMioMuXN2H6rFlahV4AcaQ==}
+    engines: {node: '>= 22'}
 
   '@workflow/serde@4.1.0':
     resolution: {integrity: sha512-pav4F2BoirECWR7Nf1TKt+2eETcBj7jj4cBefQ8VXQCA6NPkaKeLfj/zMgi+3zYV5ZIBT4GuUiphsj0/b9hPQQ==}
 
-  '@xata.io/ai@0.3.0':
-    resolution: {integrity: sha512-c95Aetgcw/kKZ4XT72QbNYPy2Zyled6RBJpIKZQc8KWN8E+aSAXLLPNdwPgK5Z+7BxzoCLmXbA9OuRDNWDy6gw==}
+  '@xata.io/ai@0.3.1':
+    resolution: {integrity: sha512-r9O828DkOs7NfVqjZ131KL5KOXoaa8vb0LEb5lKpNXIt1zJ88NNNnawRgrPHz/047mRKXVXocqPczW4bPLIEEQ==}
 
-  '@xata.io/api@0.1.37':
-    resolution: {integrity: sha512-g3XnNZ8R6vEfu+mmMoRzCAP2+VXLeklLCy4yLVP6VauImsgX8tjnJxMZT2Aqpm4QfoXwmuvRqE2744j3WjHVIg==}
+  '@xata.io/api@0.1.38':
+    resolution: {integrity: sha512-P7seC/l8WcXIaJAOVCuU3b57SZnXQCxZMYPTOWv2BbIQCMtQZfyuey6Wfhyh3yw9sxJyL+U15zKuMM6Vl0jkJw==}
 
-  '@xata.io/config@0.0.38':
-    resolution: {integrity: sha512-xd3Oq1P5b/wDIh04jkpRo7jzd1KKB1cQh8hJDT6r6lpsjcqSCFv5Sr23l8iv8++byD3BE9cAqiN6XUXn84DYZQ==}
+  '@xata.io/config@0.0.39':
+    resolution: {integrity: sha512-hRxvdiNjWL6Y7Kq1zKtko+VHVQB3bL63VuqJIi8TuCtKgTrEgWhJ48Q56ybILw0eC1DY4hDbB4hxFnhsNqzMnw==}
 
-  '@xata.io/lang@0.0.7':
-    resolution: {integrity: sha512-4tohSKWJuRdHKBzxC1+f0a8NSWnIRlAT/4EolVJipe7XuoHIluxqZgy8bFIRz/9LoP2ag6b/E7Syx3lAxYq+2A==}
+  '@xata.io/lang@0.0.8':
+    resolution: {integrity: sha512-CWTb0iuYztlwT4mSjd1CgH32JKcCTL2e2SXeQDici5CwKlVFe0vvJtCqsUsrHfrMDDDJOpx/QxCJ86NWqXb5KA==}
 
-  '@xata.io/pgroll@0.9.2':
-    resolution: {integrity: sha512-xOxbpJA5AJQevZnY3js6Bug6cWDdE1gB6PNI+NKGiverEbD6YCw5O6xSmWgoPtRenVtpK6ox14ItLkAyoXYZ4A==}
+  '@xata.io/pgroll@0.9.3':
+    resolution: {integrity: sha512-f+BrSFP9ej6BbelKUu3HkzTzGaB+Wkdy+PmI6yC/RmZuEsH1+gMYYl8hKmrgHg8qt3TrnB6+96t6zWPTJ4mefg==}
 
-  '@xata.io/pgstream@0.2.6':
-    resolution: {integrity: sha512-vGw16n0ybA2UiVgU2k1xqr4rPO7V/8BtM8iCgfGOEaa8RMK/dj+RAI7MjUtRzAA65i++ZyVVAN1hMHGB9fLDlg==}
+  '@xata.io/pgstream@0.2.7':
+    resolution: {integrity: sha512-hbBEt8Cj1YMhGOLGc8W4l5ifzHD69s8CyTDtNpy9V3uloCTb288e47zXFrwZ6OcC2l17Y22pUpAgBAA/5kfNjQ==}
 
-  '@xata.io/pii@0.0.2':
-    resolution: {integrity: sha512-gmdJt/wdMhQib/z2epjBTFXKu5ZfLzeIc2S5j6EBE12y6RnwR3f+byXySHkWyf1XatacJSZnXMKXOjv/fU+uzQ==}
+  '@xata.io/pii@0.0.3':
+    resolution: {integrity: sha512-P3+pbeQP247uIkifWEn2LxObWr5CukIC9txHdRfp0+bfFES2EWiXpJGzRj5HD0SAXoSyHd858ueMb8Y1bgNK8g==}
 
-  '@xata.io/sql@0.2.33':
-    resolution: {integrity: sha512-bGcmZEMkSVP0OJrWVSRTIWq29cILX78FN9MP+K6xF0x+sqdmi5OAIoO0KZu4RWqu/5wRFwgWFlJUZV0lN6oe8w==}
+  '@xata.io/sql@0.2.34':
+    resolution: {integrity: sha512-m0OHp49AdnEAoPDpwB5Qhl8WfvkA3eK8kQhsrdgbV6NMeg82jif8mzCGKeIOrnE65ihb5SQNR7FaS5tvQMAXDg==}
 
-  '@xata.io/test-utils@0.0.46':
-    resolution: {integrity: sha512-OQU0yfO+pQMgMYHEY9Osu6YHvj/oDFWHc/Av2B4ldo6JQmIGcOvEZWiZcwqYCxdOAOKoghLWKqUdh+ZAebeujw==}
+  '@xata.io/test-utils@0.0.47':
+    resolution: {integrity: sha512-l6XMzcSlQrFiQ+OFE665PKt1fB1oby3NfZ07LVBB0ZhKIi30V9Qe/xHJePxMV/JvBWDdUcOHwWp5Cxdbami82w==}
 
   '@xata.io/tsconfig@0.0.2':
     resolution: {integrity: sha512-7uY1tUBZbA1g7PTSrJ+DWEo1qOxIpN3DU1W94ttWL7Ns76+DmL1JVYtXOw6i9Ta7SYeEii3pxQZnaOQRLe/EAw==}
 
-  '@xata.io/utils@0.9.14':
-    resolution: {integrity: sha512-7U+mGKjuoeBVxdfc9vBZvD93Bs3UY+YNU93E+PeDWizh41hkVLE/1hv0TS4NHNttN68rzuDETq2hZw7w5I46rw==}
+  '@xata.io/utils@0.9.15':
+    resolution: {integrity: sha512-kFOiVFVUBhvOlPDFEWTwMy0geFk0gu1DDf5xczRZ/1DT37ZLUOjojUHE8MDe+DA0roSxAJ3fveLaDt3I9YmW7g==}
 
-  ai@7.0.122:
-    resolution: {integrity: sha512-Un4yVROG+BMd6Q62xUxb9yV+wlTrUGeXhRtg5ltEFDV0p3lOYQaQHK9ozB6rdPdqlH3LyaszfbFdUkZ1p00nIQ==}
+  ai@7.1.16:
+    resolution: {integrity: sha512-Ly2pQqRTezyn0zHYhcq6DzSUYjO72fBWf0Bb+N5xk5FG5CfSnFBdgmJzEYudPLeT0G/AgWc6gNBYSK2jFX5Hng==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -473,9 +480,6 @@ packages:
   es-object-atoms@1.1.2:
     resolution: {integrity: sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==}
     engines: {node: '>= 0.4'}
-
-  es-toolkit@1.52.0:
-    resolution: {integrity: sha512-XTNEJQh1tY1ZJVcf6ayP/2n4ZPyaHlW2FWs7xvw5ddPuhUVjLD3olQVQS7kf58JbAB48iL0uL/jerTrjtV3lDA==}
 
   es-toolkit@1.54.0:
     resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
@@ -662,6 +666,10 @@ packages:
   onetime@5.1.2:
     resolution: {integrity: sha512-kbpaSSGJTWdAY5KPVeMOKXSrPtr8C8C7wodJbcsd51jRnmD+GZu8Y0VoU6Dm5Z4vWr0Ig/1NKuWRKf7j5aaYSg==}
     engines: {node: '>=6'}
+
+  os-paths@4.4.0:
+    resolution: {integrity: sha512-wrAwOeXp1RRMFfQY8Sy7VaGVmPocaLwSFOYCGKSyo8qmJ+/yaafCl5BCA1IQZWqFSRBrKDYFeR9d/VyQzfH/jg==}
+    engines: {node: '>= 6.0'}
 
   parse-ms@4.0.0:
     resolution: {integrity: sha512-TXfryirbmq34y8QBwgqCVLi+8oA3oWx2eAnSn62ITyEhEYaWRlVZ2DvMM9eZbMs/RfxPu/PK/aBLyGj4IrqMHw==}
@@ -854,10 +862,6 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  undici@7.30.5:
-    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
-    engines: {node: '>=20.18.1'}
-
   unicorn-magic@0.3.0:
     resolution: {integrity: sha512-+QBBXBCvifc56fsbuxZQ6Sic3wqqc3WWaqxs58gvJrcOuN83HGTCwz3oS5phzU9LthRNE9VrJCFCLUgHeeFnfA==}
     engines: {node: '>=18'}
@@ -890,6 +894,14 @@ packages:
         optional: true
       utf-8-validate:
         optional: true
+
+  xdg-app-paths@5.1.0:
+    resolution: {integrity: sha512-RAQ3WkPf4KTU1A8RtFx3gWywzVKe00tfOPFfl2NDGqbIFENQO4kqAJp7mhQjNj/33W5x5hiWWUdyfPq/5SU3QA==}
+    engines: {node: '>=6'}
+
+  xdg-portable@7.3.0:
+    resolution: {integrity: sha512-sqMMuL1rc0FmMBOzCpd0yuy9trqF2yTTVe+E9ogwCSWQCdDEtQUwrZPT6AxqtsFGRNxycgncbP/xmOOSPw5ZUw==}
+    engines: {node: '>= 6.0'}
 
   yaml@2.9.1:
     resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
@@ -934,31 +946,27 @@ packages:
       yaml:
         optional: true
 
-  zod@4.6.5:
-    resolution: {integrity: sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==}
-
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
-  '@ai-sdk/gateway@4.0.100(zod@4.6.5)':
+  '@ai-sdk/gateway@4.0.177(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.19
-      '@ai-sdk/provider-utils': 5.0.51(zod@4.6.5)
-      '@vercel/oidc': 3.2.0
-      zod: 4.6.5
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider-utils': 5.0.97(zod@4.6.7)
+      '@vercel/oidc': 6.0.4
+      zod: 4.6.7
 
-  '@ai-sdk/provider-utils@5.0.51(zod@4.6.5)':
+  '@ai-sdk/provider-utils@5.0.97(zod@4.6.7)':
     dependencies:
-      '@ai-sdk/provider': 4.0.19
+      '@ai-sdk/provider': 4.0.43
       '@standard-schema/spec': 1.1.0
       '@workflow/serde': 4.1.0
       eventsource-parser: 3.1.1
-      undici: 7.30.5
-      zod: 4.6.5
+      zod: 4.6.7
 
-  '@ai-sdk/provider@4.0.19':
+  '@ai-sdk/provider@4.0.43':
     dependencies:
       json-schema: 0.4.0
 
@@ -1201,77 +1209,89 @@ snapshots:
 
   '@types/treeify@1.0.3': {}
 
+  '@vercel/cli-config@0.6.1':
+    dependencies:
+      xdg-app-paths: 5.1.0
+      zod: 4.6.7
+
+  '@vercel/cli-exec@2.0.2':
+    dependencies:
+      execa: 5.1.1
+
   '@vercel/detect-agent@2.0.1': {}
 
-  '@vercel/oidc@3.2.0': {}
+  '@vercel/oidc@6.0.4':
+    dependencies:
+      '@vercel/cli-config': 0.6.1
+      '@vercel/cli-exec': 2.0.2
 
   '@workflow/serde@4.1.0': {}
 
-  '@xata.io/ai@0.3.0':
+  '@xata.io/ai@0.3.1':
     dependencies:
-      ai: 7.0.122(zod@4.6.5)
-      zod: 4.6.5
-
-  '@xata.io/api@0.1.37':
-    dependencies:
-      '@xata.io/lang': 0.0.7
+      ai: 7.1.16(zod@4.6.7)
       zod: 4.6.7
 
-  '@xata.io/config@0.0.38':
+  '@xata.io/api@0.1.38':
     dependencies:
-      '@xata.io/pii': 0.0.2
-      '@xata.io/sql': 0.2.33
+      '@xata.io/lang': 0.0.8
+      zod: 4.6.7
 
-  '@xata.io/lang@0.0.7':
+  '@xata.io/config@0.0.39':
+    dependencies:
+      '@xata.io/pii': 0.0.3
+      '@xata.io/sql': 0.2.34
+
+  '@xata.io/lang@0.0.8':
     dependencies:
       '@date-fns/tz': 1.5.0
       date-fns: 4.4.0
-      es-toolkit: 1.52.0
+      es-toolkit: 1.54.0
       ipaddr.js: 2.5.0
 
-  '@xata.io/pgroll@0.9.2':
+  '@xata.io/pgroll@0.9.3':
     dependencies:
       zod: 4.6.7
 
-  '@xata.io/pgstream@0.2.6':
+  '@xata.io/pgstream@0.2.7':
     dependencies:
       zod: 4.6.7
 
-  '@xata.io/pii@0.0.2': {}
+  '@xata.io/pii@0.0.3': {}
 
-  '@xata.io/sql@0.2.33':
+  '@xata.io/sql@0.2.34':
     dependencies:
       '@neondatabase/serverless': 1.2.2
       '@types/qs': 6.15.1
-      '@xata.io/api': 0.1.37
-      '@xata.io/pgroll': 0.9.2
+      '@xata.io/api': 0.1.38
+      '@xata.io/pgroll': 0.9.3
       kysely: 0.29.10
       qs: 6.17.2
       zod: 4.6.7
 
-  '@xata.io/test-utils@0.0.46':
+  '@xata.io/test-utils@0.0.47':
     dependencies:
       '@neondatabase/serverless': 1.2.2
-      '@xata.io/api': 0.1.37
-      '@xata.io/lang': 0.0.7
-      '@xata.io/sql': 0.2.33
-      '@xata.io/utils': 0.9.14
+      '@xata.io/api': 0.1.38
+      '@xata.io/lang': 0.0.8
+      '@xata.io/sql': 0.2.34
+      '@xata.io/utils': 0.9.15
 
   '@xata.io/tsconfig@0.0.2': {}
 
-  '@xata.io/utils@0.9.14':
+  '@xata.io/utils@0.9.15':
     dependencies:
-      '@xata.io/api': 0.1.37
-      '@xata.io/lang': 0.0.7
+      '@xata.io/api': 0.1.38
+      '@xata.io/lang': 0.0.8
       tiny-invariant: 1.3.3
       zod: 4.6.7
 
-  ai@7.0.122(zod@4.6.5):
+  ai@7.1.16(zod@4.6.7):
     dependencies:
-      '@ai-sdk/gateway': 4.0.100(zod@4.6.5)
-      '@ai-sdk/provider': 4.0.19
-      '@ai-sdk/provider-utils': 5.0.51(zod@4.6.5)
-      zod: 4.6.5
+      '@ai-sdk/gateway': 4.0.177(zod@4.6.7)
+      '@ai-sdk/provider': 4.0.43
+      '@ai-sdk/provider-utils': 5.0.97(zod@4.6.7)
+      zod: 4.6.7
 
   ansi-colors@4.1.3: {}
 
@@ -1387,8 +1407,6 @@ snapshots:
   es-object-atoms@1.1.2:
     dependencies:
       es-errors: 1.3.0
-
-  es-toolkit@1.52.0: {}
 
   es-toolkit@1.54.0: {}
 
@@ -1569,6 +1587,8 @@ snapshots:
     dependencies:
       mimic-fn: 2.1.0
 
+  os-paths@4.4.0: {}
+
   parse-ms@4.0.0: {}
 
   patch-console@2.0.0: {}
@@ -1734,8 +1754,6 @@ snapshots:
 
   undici-types@8.9.0: {}
 
-  undici@7.30.5: {}
-
   unicorn-magic@0.3.0: {}
 
   unique-string@3.0.0:
@@ -1757,6 +1775,14 @@ snapshots:
 
   ws@7.5.15: {}
 
+  xdg-app-paths@5.1.0:
+    dependencies:
+      xdg-portable: 7.3.0
+
+  xdg-portable@7.3.0:
+    dependencies:
+      os-paths: 4.4.0
+
   yaml@2.9.1: {}
 
   yoctocolors@2.2.0: {}
@@ -1768,7 +1794,5 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       yaml: 2.9.1
-
-  zod@4.6.5: {}
 
   zod@4.6.7: {}
