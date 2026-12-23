@@ -1,6 +1,7 @@
 # Template: place this in each mirror repo as .github/workflows/notify-monorepo.yml
 #
-# Uses the org-wide GIT_TOKEN secret (PAT with repo scope).
+# The mirror repo needs the WORKFLOW_AUTH_PRIVATE_KEY org secret. The app must be
+# installed on the mirror repo and on xataio/frontend.
 #
 # Loop prevention: the mirror's .sync-commit file records the last monorepo
 # SHA that was synced down. The monorepo's sync-to-mirror script only replays
@@ -17,10 +18,20 @@ jobs:
     name: Trigger monorepo sync
     runs-on: ubuntu-latest
     steps:
+      - name: Create app token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.WORKFLOW_AUTH_CLIENT_ID }}
+          private-key: ${{ secrets.WORKFLOW_AUTH_PRIVATE_KEY }}
+          owner: xataio
+          repositories: frontend
+          permission-contents: write
+
       - name: Dispatch to monorepo
         run: |
           curl -sf -X POST \
-            -H "Authorization: token ${{ secrets.GIT_TOKEN }}" \
+            -H "Authorization: token ${{ steps.app-token.outputs.token }}" \
             -H "Accept: application/vnd.github.v3+json" \
             "https://api.github.com/repos/xataio/frontend/dispatches" \
             -d '{
